@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設計思考與人工智慧｜政大 115-2 課程共備</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f4;color:#152f43;font:17px/1.65 "PingFang TC","Microsoft JhengHei",sans-serif}
+main{width:min(960px,90%);margin:clamp(24px,5vh,60px) auto}
+header{display:flex;align-items:center;gap:16px;justify-content:space-between;border-bottom:2px solid;padding-bottom:14px;font-size:15px;font-weight:600}
+header span{color:#076b64}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,5.6vw,54px);letter-spacing:.025em;line-height:1.3;margin:28px 0 6px}
+h2{font-size:21px;margin:24px 0 10px}
+p{color:#475f6d}
+a{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;border:1px solid #cfdbda;border-radius:18px;background:white;padding:22px 24px}
+a:hover,a:focus-visible{outline:3px solid #108178;outline-offset:3px}
+a:after{content:"→";font-size:26px;line-height:1;color:#087069}
+strong{display:block;font-size:23px;line-height:1.4;margin-bottom:6px}
+.hero{background:#163e53;color:white;margin-top:24px;border:0;padding:12px 32px;justify-content:flex-start;gap:28px}
+.hero p{color:#e0f2fa}
+.hero:after{margin-left:auto;color:#ffda7c}
+.hero strong{font-size:28px}
+img{width:145px;height:auto}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+section a{border-top:5px solid #29b5a6}
+section a+a{border-top-color:#f4b958}
+small{display:block;font-size:15px;color:#506474;margin-top:10px}
+.ref{padding:14px 24px;background:#eaf0ee}
+@media(max-width:680px){
+header{display:grid;gap:2px}section{grid-template-columns:1fr}
+.hero,a,.ref{padding:18px;gap:10px}img{width:20%}.hero strong,strong{font-size:20px}
+body{font-size:16px}.hero:after{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>國立政治大學　115-2 學期</span>蔡炎龍 × 蕭乃沂　共備討論稿</header>
+<h1>設計思考與人工智慧</h1>
+<p>從理解 AI 如何學習，到設計 AI 如何工作</p>
+<a class="hero" href="05_教學大綱共備簡報.html">
+<img src="assets/dive-01.png" alt="">
+<div><strong>教學大綱共備簡報</strong><p>依週次討論授課分工、專題進度與期末成果。<br>共 4 頁，可用左右方向鍵翻頁。</p></div>
+</a>
+<h2>專題設計工具</h2>
+<section aria-label="比較兩種專題畫布">
+<a href="06_AI_Canvas_2.0.html"><div><strong>AI Canvas 2.0</strong><p>從使用者的問題出發，想清楚 AI 需要哪些輸入、輸出與資料。</p></div></a>
+<a href="07_AI_Agent_Canvas.html"><div><strong>AI Agent Canvas</strong><p>哪些步驟交給 Agent？哪些要由人確認？用九格畫布規劃工具、分工與驗收。</p></div></a>
+</section>
+<small>兩張畫布都以「政大獎學金申請小幫手」為例。切換到填寫模式後，可另存 HTML 保留答案。</small>
+<h2>參考資料</h2>
+<a class="ref" href="參考資料/ng-design-thinking-slides.html">吳恩達與設計思考：精神重疊、節奏不同</a>
+</main>
+</body>
+</html>

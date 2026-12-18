@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-Hant" data-mode="example"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Agent Canvas｜設計思考與人工智慧</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183857;background:#f2f8fc;font:16px/1.48 "PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1640px;margin:auto;padding:1.6vw 3vw 1vw}
+header,nav,.box,.tools,.meta,footer,h2{display:flex;align-items:center}
+header{gap:16px;justify-content:space-between}img{width:clamp(82px,8vw,125px);transform:rotate(-6deg)}
+.box{gap:1.2vw}h1{font:850 clamp(32px,3.3vw,54px)/1.13 Arial,sans-serif;letter-spacing:-1.6px;margin:4px 0;color:#123c68}h1 span{color:#057e9c}
+small{color:#2c6593;font-weight:700;letter-spacing:1px;font-size:14px}
+nav{gap:8px;flex-wrap:wrap;justify-content:flex-end}.tools{border-radius:13px;padding:4px;background:#dcebf6}
+button{border:0;border-radius:10px;background:white;padding:10px 15px;color:#204f73;cursor:pointer;font:700 15px inherit;font-family:inherit;font-size:15px;font-weight:700}button:hover{box-shadow:0 0 0 2px #72b3dc}.tools button{background:transparent}.tools [aria-pressed=true]{background:#164f80;color:white}button:disabled{display:none}
+.meta{margin:1vw 0 1.3vw;gap:24px;background:#183f6a;border-radius:15px;padding:12px 20px;color:white}
+label{display:flex;gap:15px;align-items:center;font-weight:bold;flex:1;white-space:nowrap}.meta label:first-child{flex:2}input{color:white;font:inherit;background:transparent;width:100%;min-width:0;border:0;border-bottom:1px solid #acc9e5}input::placeholder{color:#cedfee}input[readonly]{border-color:transparent}.meta b{color:#ffdd7b;white-space:nowrap}
+section{display:grid;grid-template-columns:10.3% repeat(3,minmax(0,1fr));gap:1.05vw;margin-bottom:1.05vw;--ink:#a33f2d;--c:#ff8668;--soft:#ffe7da}
+section:nth-of-type(2){--ink:#13639f;--c:#3ba9ef;--soft:#d9efff}
+section:nth-of-type(3){--ink:#006f66;--c:#19b6a5;--soft:#d0f4ec}
+aside{background:var(--soft);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border-radius:19px;text-align:center}aside b{font-size:clamp(18px,1.52vw,25px)}aside span{font-size:clamp(13px,1.02vw,17px)}article{background:white;border-radius:18px;border-top:5px solid var(--c);padding:clamp(13px,1.2vw,20px);box-shadow:0 3px 12px #153d6310}
+h2{font-size:clamp(22px,1.75vw,29px);margin:0;gap:9px;line-height:1.2}h2 i{font:700 15px Arial;color:var(--ink);background:var(--soft);padding:6px;border-radius:9px}h2 em{font:600 clamp(13px,1.04vw,17px) Arial;color:var(--ink)}
+p{margin:10px 0 8px;color:var(--ink);font-size:clamp(15px,1.16vw,19px);font-weight:650}
+.answer,textarea{font-size:clamp(16px,1.28vw,21px);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{font-family:inherit;resize:vertical;border:1px solid #c6dae9;width:100%;border-radius:9px;padding:9px;color:inherit;background:#f8fbff}textarea:focus,input:focus{outline:3px solid #ffbb50}
+[data-mode=example] textarea,[data-mode=example] #save,[data-mode=write] .answer,.paper{display:none}
+footer{border-top:2px solid #d7e7f2;gap:14px;padding:13px 2px;font-size:clamp(15px,1.18vw,19px)}footer strong{background:#ffdf80;color:#59400a;padding:5px 14px;border-radius:30px;white-space:nowrap}
+.six article{min-height:clamp(220px,17vw,280px)}.six .answer{margin-top:15px}
+@media screen and (max-width:1000px){header{flex-wrap:wrap}nav{justify-content:start}section{grid-template-columns:repeat(3,minmax(0,1fr))}aside{grid-column:1/-1;flex-direction:row;padding:6px}.meta{flex-wrap:wrap}.meta b{display:none}}
+@media screen and (max-width:750px){section{grid-template-columns:1fr;gap:12px;margin:15px 0}.meta{display:block;padding:12px}label{margin:6px 0}small{font-size:12px}h1{font-size:28px}main{padding:15px}img{width:66px}button{padding:9px}footer{align-items:start;flex-direction:column}.six article{min-height:0}}
+@page{size:A4 landscape;margin:8mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white}main{padding:0}nav,textarea,.meta input{display:none}img{width:16mm}h1{font-size:24pt}small{font-size:9pt}.meta{margin:2mm 0 3mm;padding:2mm 4mm;font-size:10pt}.meta .paper,[data-mode=write] article .paper{display:block;min-height:1em;white-space:pre-wrap;overflow-wrap:anywhere}.meta .paper{flex:1;border-bottom:1px solid #aed7ec}section{gap:3mm;margin-bottom:3mm;break-inside:avoid}article{padding:3mm;border:1px solid #cedce9;border-top:4px solid var(--c);min-height:39mm}.six article{min-height:58mm}h2{font-size:15pt}h2 i,h2 em,aside span{font-size:9pt}aside b{font-size:12pt}p{font-size:10pt;margin:2mm 0}.answer,.paper,footer{font-size:10.5pt;line-height:1.4}footer{padding:2mm}}
+</style></head><body><main class="nine"><header><div class="box"><img src="assets/dive-03.png" alt="呆一布"><div><small>政大 115-2　設計思考與人工智慧</small><h1>AI <span>Agent</span> Canvas</h1></div></div><nav><div class="tools"><button id="ex">看範例</button><button id="wr">自己填寫</button></div><button id="save">另存 HTML</button><button onclick="window.print()">列印 / PDF</button></nav></header>
+<div class="meta"><label>題目<input aria-label="題目" placeholder="填寫專案名稱"><span class="paper"></span></label><label>組別<input aria-label="組別" placeholder="填寫組別"><span class="paper"></span></label><b>期中後　／　設計與驗證</b></div>
+<section><aside><b>領域專家</b><span>想改善什麼？</span></aside><article><h2><i>01</i>問題<em>Problem</em></h2><p>誰在什麼情境下遇到了什麼困難？</p><div class="answer">獎學金公告分散在不同單位。學生逐一查找，仍可能錯過符合資格的機會。</div><textarea aria-label="問題" rows="3" placeholder="寫下小組的想法…"></textarea><div class="paper"></div></article><article><h2><i>02</i>能力<em>Capability</em></h2><p>希望 AI 替誰完成哪件具體的事？</p><div class="answer">根據學生提供的條件，找出可能符合資格的獎學金，說明依據並提醒缺件。</div><textarea aria-label="能力" rows="3" placeholder="寫下小組的想法…"></textarea><div class="paper"></div></article><article><h2><i>03</i>判斷<em>Judgment</em></h2><p>為什麼這樣做有用？怎麼看出改善？</p><div class="answer">若能集中比對資格與期限，學生就能少花時間找公告。比較使用前後的查找時間和漏找件數。</div><textarea aria-label="判斷" rows="3" placeholder="寫下小組的想法…"></textarea><div class="paper"></div></article></section><section><aside><b>AI 的工作</b><span>怎麼做？</span></aside><article><h2><i>04</i>情境<em>Context</em></h2><p>每次執行時，AI 要知道哪些事？</p><div class="answer">讀取學生提供的年級、系所及申請學期，查閱當期公告。資料不足就先追問。</div><textarea aria-label="情境" rows="3" placeholder="寫下小組的想法…"></textarea><div class="paper"></div></article><article><h2><i>05</i>工具<em>Tools</em></h2><p>能查哪些來源？可以操作哪些工具？</p><div class="answer">搜尋校內公告、讀取簡章 PDF。行事曆僅在學生確認後，才可新增提醒。</div><textarea aria-label="工具" rows="3" placeholder="寫下小組的想法…"></textarea><div class="paper"></div></article><article><h2><i>06</i>方法<em>Workflow</em></h2><p>如何依工具結果決定下一步？何時停止？</p><div class="answer">查公告、比資格、列出缺件。若兩份公告期限矛盾，就停止設定提醒，列出來源請人確認。</div><textarea aria-label="方法" rows="3" placeholder="寫下小組的想法…"></textarea><div class="paper"></div></article></section><section><aside><b>人機協作</b><span>如何把關？</span></aside><article><h2><i>07</i>分工<em>Responsibility</em></h2><p>哪些事可以自動做？誰做最後決定？</p><div class="answer">AI 整理候選清單與判斷依據。學生核對個資、決定是否申請並親自送件，疑義詢問承辦人。</div><textarea aria-label="分工" rows="3" placeholder="寫下小組的想法…"></textarea><div class="paper"></div></article><article><h2><i>08</i>驗收<em>Evaluation</em></h2><p>拿什麼案例測試？怎樣算通過？</p><div class="answer">用人工核對的案例測試。不得漏列符合資格的項目，日期須與公告一致，未授權不得寫入行事曆。</div><textarea aria-label="驗收" rows="3" placeholder="寫下小組的想法…"></textarea><div class="paper"></div></article><article><h2><i>09</i>改善<em>Improvement</em></h2><p>出錯時要改哪一步？如何確認改好了？</p><div class="answer">若引用舊公告，就加上學期篩選。把錯例加入測試集，重跑新舊案例，確認不再誤用過期資料。</div><textarea aria-label="改善" rows="3" placeholder="寫下小組的想法…"></textarea><div class="paper"></div></article></section>
+<footer><strong>課堂討論</strong><span id="note" data-hint="如果 Agent 正確列出所有獎學金，學生卻花了更多時間確認資格，哪一格需要重想？">如果 Agent 正確列出所有獎學金，學生卻花了更多時間確認資格，哪一格需要重想？</span></footer></main>
+<script>
+const root=document.documentElement, by=id=>document.getElementById(id),inputs=[...document.querySelectorAll('input')],areas=[...document.querySelectorAll('textarea')],demo=['政大獎學金申請小幫手','示範組'];
+function sync(){for(const a of [...inputs,...areas])a.nextElementSibling.textContent=a.value}
+function mode(example){
+ if(root.dataset.mode==='write')inputs.forEach(a=>a.defaultValue=a.value);
+ root.dataset.mode=example?'example':'write';
+ inputs.forEach((a,i)=>{a.readOnly=example;a.value=example?demo[i]:a.defaultValue});
+ by('ex').setAttribute('aria-pressed',String(example));by('wr').setAttribute('aria-pressed',String(!example));
+ by('note').textContent=example?by('note').dataset.hint:'切換範例會保留本頁填答。關閉或重新整理前，請按「另存 HTML」保存可繼續編輯的副本。';sync()
+}
+by('ex').onclick=()=>mode(true);by('wr').onclick=()=>mode(false);
+by('save').onclick=()=>{
+ sync();const copy=root.cloneNode(true);
+ // Keep a downloaded worksheet portable outside the course site.
+ const picture=document.querySelector('img');
+ if(picture.naturalWidth && !picture.src.startsWith('data:')){
+  const canvas=document.createElement('canvas');
+  canvas.width=picture.naturalWidth;canvas.height=picture.naturalHeight;
+  canvas.getContext('2d').drawImage(picture,0,0);
+  try {copy.querySelector('img').src=canvas.toDataURL()}
+  catch {copy.querySelector('img').src=picture.src}
+ }
+ copy.querySelectorAll('input').forEach((el,i)=>el.setAttribute('value',inputs[i].value));
+ copy.querySelectorAll('textarea').forEach((el,i)=>el.textContent=areas[i].value);
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html;charset=utf-8'}));
+ link.download='07_AI_Agent_Canvas_'+(inputs[1].value||'填寫版').replace(/[^a-zA-Z0-9一-龥_-]/g,'_')+'.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+};
+window.onbeforeprint=sync;mode(root.dataset.mode==='example')
+</script></body></html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吳恩達與設計思考：精神重疊、節奏不同</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Noto Sans TC', system-ui, sans-serif;
+    background: #0f1419;
+    color: #e8e6e3;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .presentation {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .slide.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 3.2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    color: #f5f1eb;
+  }
+
+  h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #f5f1eb;
+  }
+
+  .subtitle {
+    font-size: 1.4rem;
+    color: #a8a29e;
+    font-weight: 300;
+    margin-bottom: 3rem;
+  }
+
+  .content {
+    font-size: 1.35rem;
+    line-height: 1.8;
+    max-width: 900px;
+    color: #d6d3d1;
+  }
+
+  .content li {
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+  }
+
+  .content li::marker {
+    color: #c4a574;
+  }
+
+  .highlight {
+    color: #e8d5b7;
+    font-weight: 500;
+  }
+
+  .quote {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.5rem;
+    line-height: 1.7;
+    font-style: italic;
+    color: #f5f1eb;
+    border-left: 3px solid #c4a574;
+    padding-left: 2rem;
+    margin: 2rem 0;
+    max-width: 850px;
+  }
+
+  .note {
+    margin-top: 1.5rem;
+    font-size: 1.15rem;
+    color: #a8a29e;
+  }
+
+  table {
+    width: 100%;
+    max-width: 1000px;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+  }
+
+  th {
+    text-align: left;
+    padding: 1rem 1.2rem;
+    font-weight: 500;
+    color: #c4a574;
+    border-bottom: 1px solid #3f3f46;
+  }
+
+  td {
+    padding: 1.1rem 1.2rem;
+    border-bottom: 1px solid #27272a;
+    color: #d6d3d1;
+    vertical-align: top;
+  }
+
+  .nav {
+    position: fixed;
+    bottom: 2.5rem;
+    right: 3rem;
+    display: flex;
+    gap: 1rem;
+    z-index: 10;
+  }
+
+  button {
+    background: transparent;
+    border: 1px solid #52525b;
+    color: #d6d3d1;
+    padding: 0.6rem 1.2rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  button:hover {
+    border-color: #c4a574;
+    color: #f5f1eb;
+  }
+
+  .progress {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: #c4a574;
+    transition: width 0.3s ease;
+  }
+
+  .slide-number {
+    position: fixed;
+    bottom: 2.5rem;
+    left: 3rem;
+    font-size: 0.9rem;
+    color: #71717a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .title-slide {
+    align-items: flex-start;
+  }
+
+  .title-slide h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+</style>
+</head>
+<body>
+<div class="presentation">
+  <!-- Slide 1: Title -->
+  <div class="slide active title-slide">
+    <h1>吳恩達與設計思考</h1>
+    <div class="subtitle">精神重疊、節奏不同</div>
+    <div class="content" style="margin-top: 4rem; color: #a8a29e; font-size: 1.2rem;">
+      從「寫程式」到「決定要建構什麼」的瓶頸轉移
+    </div>
+  </div>
+
+  <!-- Slide 2: Bottleneck -->
+  <div class="slide">
+    <h2>現在的真正瓶頸</h2>
+    <div class="content">
+      <ul>
+        <li>AI 大幅加速了寫程式的速度</li>
+        <li>瓶頸已從「如何把功能寫出來」<br><span class="highlight">轉移到「決定要建構什麼」</span></li>
+        <li>吳恩達稱之為 <span class="highlight">Product Management Bottleneck</span></li>
+        <li>關鍵能力變成：快速、準確地判斷什麼值得做</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 3: Core Skills -->
+  <div class="slide">
+    <h2>吳恩達強調的核心能力</h2>
+    <div class="content">
+      <ul>
+        <li><span class="highlight">User empathy</span> — 對使用者的同理心</li>
+        <li>建立並持續更新對使用者的 <span class="highlight">mental model</span></li>
+        <li><span class="highlight">Driving the build loop</span><br>建造 → 回饋 → 決定下一步</li>
+        <li>對取捨的判斷（tradeoffs judgment）</li>
+        <li>高自主性的產品決策能力（product sense）</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 4: Overlaps -->
+  <div class="slide">
+    <h2>與設計思考精神的重疊</h2>
+    <div class="content">
+      <ul>
+        <li>以人為中心（human-centered）</li>
+        <li>重視同理心與使用者理解</li>
+        <li>透過原型與真實回饋持續修正</li>
+        <li>把「對使用者的理解」視為做出好產品的基礎</li>
+      </ul>
+      <div class="note" style="margin-top: 3rem; font-size: 1.3rem; color: #c4a574;">
+        → 精神層面高度一致
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Explicit Difference -->
+  <div class="slide">
+    <h2>吳恩達自己明確指出的不同</h2>
+    <div class="quote">
+      「有些設計哲學說不應該一開始就具體想好產品，應該先深入理解使用者、深入理解問題，再發散想很多解法。<br><br>
+      但我發現，有一個夠具體的想法可以執行，反而讓你走得更快，也更容易發現問題並修正。如果想法有缺陷，快速執行能讓你更快發現，然後轉到另一個具體想法。」
+    </div>
+    <div class="note">
+      他明確表示：自己的建議 <span class="highlight">「runs counter to common practice in design thinking」</span><br>
+      （與設計思考常見做法相反）　— 2024
+    </div>
+  </div>
+
+  <!-- Slide 6: Comparison Table -->
+  <div class="slide">
+    <h2>操作節奏的主要差異</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>面向</th>
+          <th>常見 Design Thinking 理解</th>
+          <th>吳恩達的偏好</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>起點</td>
+          <td>先充分研究、再發散想解法</td>
+          <td>有具體想法就先做出來</td>
+        </tr>
+        <tr>
+          <td>節奏</td>
+          <td>Empathize → Define → Ideate → Prototype</td>
+          <td>具體先行 → 快速執行 → 真實回饋</td>
+        </tr>
+        <tr>
+          <td>對「過早有解法」</td>
+          <td>通常被警告不要太快跳到解法</td>
+          <td>認為具體目標能加速發現問題</td>
+        </tr>
+        <tr>
+          <td>核心表述</td>
+          <td>常被理解成固定流程</td>
+          <td>拆成可練習的判斷與迴圈能力</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Slide 7: Why not the term -->
+  <div class="slide">
+    <h2>為什麼他少用「設計思考」這個詞</h2>
+    <div class="content">
+      <ul>
+        <li>設計思考常被理解成一套固定流程</li>
+        <li>容易聯想到「先研究很久、不要太快有解法」</li>
+        <li>他更在意：決策速度要跟上 AI 加速後的建造速度</li>
+        <li>傾向把能力拆成可操作的技能，而非套用既有方法論名稱</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 8: Summary -->
+  <div class="slide">
+    <h2>總結</h2>
+    <div class="content">
+      <ul>
+        <li><span class="highlight">精神／價值觀</span>：高度重疊（同理心、以人為中心、迭代）</li>
+        <li><span class="highlight">操作節奏</span>：他偏好「具體先行、快速執行」</li>
+        <li>差異主要在流程偏好與節奏選擇，而非根本理念衝突</li>
+        <li>真正關鍵的是：能否快速、準確地「決定要建構什麼」，並用真實回饋持續修正</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="slide-number" id="slideNumber">1 / 8</div>
+<div class="nav">
+  <button onclick="prevSlide()">← 上一頁</button>
+  <button onclick="nextSlide()">下一頁 →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function updateSlide() {
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === current);
+    });
+    document.getElementById('slideNumber').textContent = `${current + 1} / ${slides.length}`;
+    document.getElementById('progress').style.width = `${((current + 1) / slides.length) * 100}%`;
+  }
+
+  function nextSlide() {
+    if (current < slides.length - 1) {
+      current++;
+      updateSlide();
+    }
+  }
+
+  function prevSlide() {
+    if (current > 0) {
+      current--;
+      updateSlide();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+  });
+
+  updateSlide();
+</script>
+</body>
+</html>
